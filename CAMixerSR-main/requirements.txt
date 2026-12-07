@@ -1,0 +1,3 @@
+einops
+torch
+basicsr==1.4.2

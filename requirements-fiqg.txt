@@ -1,0 +1,7 @@
+numpy
+pandas
+openpyxl
+Pillow
+scipy
+tqdm
+pytorch-msssim

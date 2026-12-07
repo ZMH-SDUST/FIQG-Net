@@ -1,0 +1,44 @@
+name: CAMixerSR_0.50_x3_DF2K
+model_type: SRModel
+scale: 3
+num_gpu: 1  # set num_gpu: 0 for cpu mode
+manual_seed: 0
+
+datasets:
+  test_1:  # the 1st test dataset
+    name: Set5
+    type: PairedImageDataset
+    dataroot_gt: C:/D/ImageSR/SeD-main/Evaluation/DIV2K/Reference/
+    dataroot_lq: C:/D/ImageSR/SeD-main/Evaluation/DIV2K/LRx3wox/
+    io_backend:
+      type: disk
+
+
+# network structures
+network_g:
+  type: CAMixerSR
+  ratio: 0.5
+  scale: 3
+
+
+
+# path
+path:
+  pretrain_network_g: C:/D/ImageSR/CAMixerSR-main/pretrained_models/LightSR/CAMixerSRx3.pth #path to models
+  strict_load_g: true
+  param_key_g: 'params_ema' 
+
+# validation settings
+val:
+  save_img: true
+  suffix: ~  # add suffix to saved images, if None, use exp name
+
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 3
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 3
+      test_y_channel: true
